@@ -42,7 +42,7 @@
 
     - name: Install packages on macOS
       become: false
-      ansible.builtin.homebrew:
+      community.general.homebrew:
         name:
           - lazygit
           - fd

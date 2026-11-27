@@ -1,6 +1,7 @@
 ---
 - name: Update Ubuntu and install Neovim
   hosts: localhost
+  gather_facts: true
   vars:
     desired_version: "v0.12.6"
   tasks:
@@ -94,11 +95,12 @@
         mode: '0644'
 
     - name: Create /opt/nvim directory
+      become: true
       file:
         path: /opt/nvim
         state: directory
+        owner: "{{ ansible_facts['user_id'] }}"
         mode: '0755'
-      become: yes
 
     - name: Create /tmp/nvim-extracted directory
       file:
@@ -119,10 +121,10 @@
       register: contents
 
     - name: Remove previous version 
+      become: true
       ansible.builtin.file:
         path: "{{ item }}" 
         state: absent
-      become: yes
       loop:
         - /opt/nvim
         - "{{ ansible_facts['env']['HOME'] }}/.config/nvim"

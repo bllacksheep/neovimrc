@@ -13,7 +13,6 @@
         depth: 1
 
     - name: Set ownership of Neovim config
-      become: yes
       file:
         path: "{{ ansible_facts['env']['HOME'] }}/.config/nvim"
         owner: "{{ ansible_user }}"
