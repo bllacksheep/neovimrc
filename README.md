@@ -1,4 +1,5 @@
 ```
+# nvim linked with glibc 2.32 33 or 34 
 # ansible 2.22.x
 ansible-galaxy collection install community.general
 ```
