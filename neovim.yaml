@@ -52,6 +52,7 @@
       when: nvim.failed == false and 'bypassversioncheck' not in ansible_run_tags
 
     - name: Install dependencies for Neovim
+      become: true
       package:
         name:
           - tree-sitter-cli
