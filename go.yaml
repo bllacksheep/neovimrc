@@ -3,11 +3,15 @@
   hosts: all
   become: yes
   vars:
-    ISA: arm64 
+    arch_map:
+      x86_64: amd64
+      aarch64: arm64
+      armv7l: armhf
+      i386: 386
+    deb_arch: "{{ arch_map.get(ansible_facts['architecture'], ansible_facts['architecture']) }}"
     go_download_base: "https://go.dev/dl/"
     go_install_dir: "/usr/local"
   tasks:
-
     - name: Get latest Go version
       ansible.builtin.uri:
         url: "https://go.dev/VERSION?m=text"
@@ -21,7 +25,7 @@
     - name: Set Go version facts
       set_fact:
         go_version_string: "{{ go_version_response.content.splitlines()[0] }}"
-        go_tarball: "{{ go_version_response.content.splitlines()[0] }}.{{ os.stdout | lower }}-{{ ISA }}.tar.gz"
+        go_tarball: "{{ go_version_response.content.splitlines()[0] }}.{{ os.stdout | lower }}-{{ deb_arch }}.tar.gz"
 
     - name: link
       ansible.builtin.debug:
