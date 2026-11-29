@@ -15,7 +15,7 @@
 // Settings:
 // // How straight the terminal is in each axis
 // // (x, y) \in R^2 : x, y > 0
-#define CURVE 10.0, 9.0
+#define CURVE 13.0, 11.0
 //
 // // How far apart the different colors are from each other
 // // x \in R
