@@ -93,3 +93,4 @@ vim.keymap.set('n', '*', function()
     vim.opt.hlsearch = true
   end
 end, { desc = 'Highlight word under cursor without jumping (case-sensitive)' })
+
