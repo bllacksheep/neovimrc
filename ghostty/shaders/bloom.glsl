@@ -1,6 +1,13 @@
-// source: https://gist.github.com/qwerasd205/c3da6c610c8ffe17d6d2d3cc7068f17f
-// credits: https://github.com/qwerasd205
-// Golden spiral samples, [x, y, weight] weight is inverse of distance.
+// ============================================================================
+// UNIFIED GHOSTTY CONFIG: IN-GAME CRT RASTER + CUSTOM TEXT BLOOM
+// ============================================================================
+
+// --- CRT CONFIG ---
+#define CRT_CURVATURE 0.00       // Subtly bends the screen edges (Set to 0.0 for flat)
+#define SCANLINE_INTENSITY 0.14 // Dark horizontal gap lines (0.0 to 1.0)
+#define CHROMATIC_OFFSET 0.0001   // Retro Red/Blue color fringe width on text edges
+
+// --- BLOOM SAMPLING DATA ---
 const vec3[24] samples = {
   vec3(0.1693761725038636, 0.9855514761735895, 1),
   vec3(-1.333070830962943, 0.4721463328627773, 0.7071067811865475),
@@ -26,27 +33,53 @@ const vec3[24] samples = {
   vec3(3.8639122286635708, -2.6589814382925123, 0.21320071635561041),
   vec3(3.3486228404946234, 3.4331800232609, 0.20851441405707477),
   vec3(-2.8769733643574344, 3.9652268864187157, 0.20412414523193154)
-  };
+};
 
 float lum(vec4 c) {
   return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
 }
 
+// CRT curvature calculation
+vec2 warpCoordinates(vec2 uv) {
+  uv = (uv - 0.5) * 2.0;
+  uv.x *= 1.0 + pow((abs(uv.y) * CRT_CURVATURE), 2.0);
+  uv.y *= 1.0 + pow((abs(uv.x) * CRT_CURVATURE), 2.0);
+  return (uv / 2.0) + 0.5;
+}
+
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
-  vec2 uv = fragCoord.xy / iResolution.xy;
+  // 1. Map Coordinates (Applying CRT warp)
+  vec2 uv = warpCoordinates(fragCoord.xy / iResolution.xy);
 
-  vec4 color = texture(iChannel0, uv);
+  // 2. Fetch Base Image with Chromatic Aberration fringe
+  vec4 baseColor;
+  baseColor.r = texture(iChannel0, vec2(uv.x + CHROMATIC_OFFSET, uv.y)).r;
+  baseColor.g = texture(iChannel0, uv).g;
+  baseColor.b = texture(iChannel0, vec2(uv.x - CHROMATIC_OFFSET, uv.y)).b;
+  baseColor.a = 1.0;
 
-  vec2 step = vec2(1.414) / iResolution.xy;
+  // 3. Process Your Exact Custom Text Bloom Loop
+  vec4 glow = vec4(0.0);
+  vec2 step = vec2(2.0) / iResolution.xy;
 
   for (int i = 0; i < 24; i++) {
     vec3 s = samples[i];
     vec4 c = texture(iChannel0, uv + s.xy * step);
     float l = lum(c);
-    if (l > 0.2) {
-      color += l * s.z * c * 0.2;
+    if (l > 0.35) {
+      glow += c * s.z;
     }
   }
 
-  fragColor = color;
+  vec4 blendedGlow = glow * 0.25;
+
+  // 4. Inject Retro Scanline Raster Grid INTENSITY here
+  float scanline = sin(uv.y * iResolution.y * 1.0) * SCANLINE_INTENSITY;
+  baseColor.rgb -= scanline * baseColor.rgb;
+
+  // 5. Linear Screen Blending + Color Amplification
+  vec3 finalRGB = baseColor.rgb + blendedGlow.rgb - (baseColor.rgb * blendedGlow.rgb);
+  finalRGB = pow(finalRGB, vec3(1.09)); // Gamma boost for hot phosphors
+
+  fragColor = vec4(finalRGB, 1.0);
 }
