@@ -1,3 +1,6 @@
+## personal dev env
+This is written for me, it's my personal portable dev environment, so not expecting reuse.
+
 tested on 
 ```
 NVIM v0.12.6 or nightly
@@ -24,7 +27,7 @@ ansible-playbook -c local -i 'localhost,' main.yaml -u $(whoami) --tags nvim,nig
 ```
 ghostty shaders are tweaked for mac os, defaults used for linux.
 
-## portable dev environment
+## portable env
 This is written for me, it's my personal portable dev environment, so not expecting reuse.
 
 run in container (ignore for now)
