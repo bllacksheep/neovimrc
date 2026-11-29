@@ -47,6 +47,7 @@ vec2 warpCoordinates(vec2 uv) {
   return (uv / 2.0) + 0.5;
 }
 
+
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   // 1. Map Coordinates (Applying CRT warp)
   vec2 uv = warpCoordinates(fragCoord.xy / iResolution.xy);
@@ -58,7 +59,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   baseColor.b = texture(iChannel0, vec2(uv.x - CHROMATIC_OFFSET, uv.y)).b;
   baseColor.a = 1.0;
 
-  // 3. Process Your Exact Custom Text Bloom Loop
+  // 3. Process Your Custom Text Bloom Loop (Energy-Capped)
   vec4 glow = vec4(0.0);
   vec2 step = vec2(2.0) / iResolution.xy;
 
@@ -71,7 +72,13 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     }
   }
 
-  vec4 blendedGlow = glow * 0.25;
+  // adjust glow
+  vec4 blendedGlow = glow * 0.70;
+
+  // Soft-cap the accumulated glow so solid highlight blocks can't stack to infinity,
+  // while leaving normal text bloom untouched.
+  float maxGlow = 0.65;
+  blendedGlow.rgb = blendedGlow.rgb / (1.0 + blendedGlow.rgb / maxGlow);
 
   // 4. Inject Retro Scanline Raster Grid INTENSITY here
   float scanline = sin(uv.y * iResolution.y * 1.0) * SCANLINE_INTENSITY;
@@ -83,3 +90,4 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
   fragColor = vec4(finalRGB, 1.0);
 }
+
