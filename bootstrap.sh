@@ -3,8 +3,10 @@
 sudo apt update && sudo apt upgrade -y
 sudo apt install gh python3.14-venv -y
 
-git clone https://github.com/bllacksheep/neovimrc ~/neovimrc
-cd ~/neovimrc
+mkdir ~/dev
+
+git clone https://github.com/bllacksheep/neovimrc ~/dev/neovimrc
+cd ~/dev/neovimrc
 
 python3 -m venv env
 source env/bin/activate
