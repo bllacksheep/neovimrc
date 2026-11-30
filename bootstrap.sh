@@ -13,4 +13,4 @@ pip install -U pip
 pip install ansible-core
 ansible-galaxy collection install community.general
 
-ansible-playbook -c local -i 'localhost,' main.yaml -u $(whoami) --tags nvim,nightly,kickstart,bypassversioncheck,g
+ansible-playbook -c local -i 'localhost,' main.yaml -u $(whoami) --tags nvim,nightly,kickstart,bypassversioncheck,go
