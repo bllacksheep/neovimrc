@@ -1,4 +1,9 @@
 ## personal dev env
+re-run for clean install
+```
+curl https://raw.githubusercontent.com/bllacksheep/neovimrc/master/bootstrap.sh | bash
+```
+
 This is written for me, it's my personal portable dev environment, so not expecting reuse.
 
 tested on 
