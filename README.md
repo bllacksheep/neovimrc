@@ -6,21 +6,12 @@ curl https://raw.githubusercontent.com/bllacksheep/neovimrc/master/bootstrap.sh 
 
 This is written for me, it's my personal portable dev environment, so not expecting reuse.
 
-tested on 
-```
-NVIM v0.12.6 or nightly
-KICKSTART uses my fork
-```
-quick start
+quick start, tested on 
 ```
 # nvim nightly linked with glibc 2.32||33||34 linux 2024+ supported
 # ansible 2.22.x best experience
-
-python3 -m venv <name>
-source <name>/bin/activate
-pip install -U pip 
-pip install ansible-core
-ansible-galaxy collection install community.general
+NVIM v0.12.6 or nightly
+KICKSTART uses my fork
 ```
 copy terminfo to lima vms as needed
 ```
