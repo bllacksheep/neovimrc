@@ -28,7 +28,7 @@ vim.keymap.set('n', '<leader>r', function()
   local current_pad_file = vim.api.nvim_buf_get_name(0)
 
   if not string.find(current_pad_file, is_scratch, 1, true) then
-    Snacks.notify.warn("this isn't a scratch, skipping", { timeout = 1000 * 5, title =  'current file: warn' })
+    Snacks.notify.warn("this isn't a scratch, skipping", { timeout = 1000 * 5, title = 'current file: warn' })
     return
   end
 
@@ -57,23 +57,29 @@ vim.keymap.set('n', '<leader>r', function()
       Snacks.terminal(string.format('go mod init %s', current_pad_name), { cwd = current_pad_workspace })
     end
 
+    local title = 'scratch id: ' .. current_pad_name
+
     -- wait for result, preserve order
     vim
       .system({ 'go', 'mod', 'tidy' }, { cwd = current_pad_workspace }, function(obj)
+        local cmd = ' - tidy'
         if obj.code == 0 then
-          Snacks.notify.info(obj.stdout or '', { timeout = 1000 * 10, title = current_pad_name .. ': tidy' })
+          local output = (obj.stdout ~= "" and obj.stdout) or 'nothing to update...'
+          Snacks.notify.info(output, { timeout = 1000 * 10, title = title .. cmd })
         else
-          Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = current_pad_name .. ': tidy error' })
+          Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = title .. cmd })
         end
       end)
       :wait()
 
     vim
       .system({ 'go', 'run', '.' }, { cwd = current_pad_workspace }, function(obj)
+        local cmd = ' - run'
         if obj.code == 0 then
-          Snacks.notify.info(obj.stdout or '', { timeout = 1000 * 10, title = current_pad_name .. ': go run' })
+          local output = (obj.stdout ~= "" and obj.stdout) or 'nothing to do'
+          Snacks.notify.info(output, { timeout = 1000 * 10, title = title .. cmd })
         else
-          Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = current_pad_name .. ': go run error' })
+          Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = title .. cmd })
         end
       end)
       :wait()
