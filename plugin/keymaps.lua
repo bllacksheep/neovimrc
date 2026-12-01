@@ -62,7 +62,7 @@ vim.keymap.set('n', '<leader>pd', function()
   end
 
   vim
-    .system({ 'rm', '-rf', s.current_pad_workspace }, function(obj)
+    .system({ 'rm', '-rf', s.current_pad_workspace, s.current_pad_file, s.current_pad_file .. '.meta' }, { cwd = s.current_pad_base }, function(obj)
       local cmd = ' - rmrf'
       if obj.code == 0 then Snacks.notify.warn('removed scratch workspace ' .. s.current_pad_name, { timeout = 1000 * 3, title = title .. cmd }) end
     end)
