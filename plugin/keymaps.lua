@@ -63,7 +63,6 @@ vim.keymap.set('n', '<leader>pd', function()
 
   vim
     .system({ 'rm', '-rf', s.current_pad_workspace }, function(obj)
-      local msg = obj.stdout or ''
       local cmd = ' - rmrf'
       if obj.code == 0 then Snacks.notify.warn('removed scratch workspace ' .. s.current_pad_name, { timeout = 1000 * 3, title = title .. cmd }) end
     end)
@@ -100,7 +99,7 @@ vim.keymap.set('n', '<leader>r', function()
           local msg = obj.stderr or ''
           if obj.code == 0 then
             -- always outputs to fd 2
-            Snacks.notify.warn(msg, { timeout = 1000 * 3, title = title .. cmd })
+            Snacks.notify.warn(msg, { timeout = 1000 * 5, title = title .. cmd })
           end
         end)
         :wait()
@@ -112,7 +111,7 @@ vim.keymap.set('n', '<leader>r', function()
         local cmd = ' - tidy'
         if obj.code == 0 then
           local msg = (obj.stdout ~= '' and obj.stdout) or 'nothing to update...'
-          Snacks.notify.info(msg, { timeout = 1000 * 10, title = title .. cmd })
+          Snacks.notify.info(msg, { timeout = 1000 * 5, title = title .. cmd })
         else
           Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = title .. cmd, ft = 'text' })
         end
@@ -124,7 +123,7 @@ vim.keymap.set('n', '<leader>r', function()
         local cmd = ' - run'
         if obj.code == 0 then
           local msg = (obj.stdout ~= '' and obj.stdout) or 'nothing to do'
-          Snacks.notify.info(msg, { timeout = 1000 * 10, title = title .. cmd, ft = 'text' })
+          Snacks.notify.info(msg, { timeout = 1000 * 5, title = title .. cmd, ft = 'text' })
         else
           Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = title .. cmd, ft = 'text' })
         end
