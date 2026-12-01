@@ -44,6 +44,14 @@ require('snacks').setup {
   zen = { enabled = true },
   notifier = { enabled = true },
   scratch = { enabled = true },
+  opts = {
+    styles = {
+      notification = {
+        zindex = 1000,
+        wo = { wrap = false },
+      },
+    },
+  },
 }
 
 vim.keymap.set({ 'n' }, '<leader>gi', function() Snacks.picker.gh_issue() end, { desc = 'GitHub Issues (open)' })
@@ -87,14 +95,12 @@ vim.keymap.set({ 'n' }, '<leader>.', function() Snacks.scratch() end, { desc = '
 vim.keymap.set({ 'n' }, '<leader>S', function() Snacks.scratch.select() end, { desc = 'Select Scratch Buffer' })
 
 vim.keymap.set('n', '*', function()
-  local word = vim.fn.expand('<cword>')
+  local word = vim.fn.expand '<cword>'
   if word ~= '' then
     vim.fn.setreg('/', '\\C\\<' .. vim.fn.escape(word, '\\/') .. '\\>')
     vim.opt.hlsearch = true
   end
 end, { desc = 'Highlight word under cursor without jumping (case-sensitive)' })
-
-
 
 vim.pack.add {
   'https://github.com/folke/flash.nvim',
@@ -185,7 +191,7 @@ vim.keymap.set({ 'n' }, '<leader>.', function() Snacks.scratch() end, { desc = '
 vim.keymap.set({ 'n' }, '<leader>S', function() Snacks.scratch.select() end, { desc = 'Select Scratch Buffer' })
 
 vim.keymap.set('n', '*', function()
-  local word = vim.fn.expand('<cword>')
+  local word = vim.fn.expand '<cword>'
   if word ~= '' then
     vim.fn.setreg('/', '\\C\\<' .. vim.fn.escape(word, '\\/') .. '\\>')
     vim.opt.hlsearch = true
@@ -195,11 +201,11 @@ end, { desc = 'Highlight word under cursor without jumping (case-sensitive)' })
 vim.keymap.set('x', '*', function()
   -- Exit visual mode to update '< and '> marks, while preserving cursor position
   local saved_pos = vim.fn.getcurpos()
-  vim.cmd('normal! \27')
+  vim.cmd 'normal! \27'
   vim.fn.setpos('.', saved_pos)
 
   -- Extract the selected text
-  local lines = vim.fn.getregion(vim.fn.getpos("'<"), vim.fn.getpos("'>"), { type = vim.fn.visualmode() })
+  local lines = vim.fn.getregion(vim.fn.getpos "'<", vim.fn.getpos "'>", { type = vim.fn.visualmode() })
   local text = table.concat(lines, '\n')
 
   if text ~= '' then
