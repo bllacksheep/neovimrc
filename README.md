@@ -1,9 +1,4 @@
 ## personal dev env
-re-run for clean install
-```
-curl https://raw.githubusercontent.com/bllacksheep/neovimrc/main/bootstrap.sh | bash
-```
-
 This is written for me, it's my personal portable dev environment, so not expecting reuse.
 
 quick start, tested on 
@@ -13,6 +8,15 @@ quick start, tested on
 NVIM v0.12.6 or nightly
 KICKSTART uses my fork
 ```
+re-run for clean install
+```
+curl https://raw.githubusercontent.com/bllacksheep/neovimrc/main/bootstrap.sh | bash
+```
+### scratchpad note
+- custom scratch function for lightweight go interpreter <leader>r 
+- custom scratch function for lua despite the underlying filetype <leader>ll
+- `n<leader>.` where n is 2 for new scratch (reused by default due to hash)
+
 copy terminfo to lima vms as needed
 ```
 infocmp -A /Applications/Ghostty.app/Contents/Resources/terminfo -x xterm-ghostty | limactl shell <name> tic -x -
