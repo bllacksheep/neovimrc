@@ -51,21 +51,30 @@ vim.keymap.set('n', '<leader>r', function()
 
   if err then print(err) end
 
+  local title = 'scratch id: ' .. current_pad_name
+
   -- go
   if vim.o.filetype == 'go' then
     if not vim.uv.fs_stat(current_pad_workspace .. '/' .. 'go.mod') then
-      Snacks.terminal(string.format('go mod init %s', current_pad_name), { cwd = current_pad_workspace })
+      local cmd = ' - init'
+      vim
+        .system({ 'go', 'mod', 'init', current_pad_name }, { cwd = current_pad_workspace }, function(obj)
+          local msg = obj.stderr or ''
+          if obj.code == 0 then
+            -- always outputs to fd 2
+            Snacks.notify.warn(msg, { timeout = 1000 * 3, title = title .. cmd })
+          end
+        end)
+        :wait()
     end
-
-    local title = 'scratch id: ' .. current_pad_name
 
     -- wait for result, preserve order
     vim
       .system({ 'go', 'mod', 'tidy' }, { cwd = current_pad_workspace }, function(obj)
         local cmd = ' - tidy'
         if obj.code == 0 then
-          local output = (obj.stdout ~= "" and obj.stdout) or 'nothing to update...'
-          Snacks.notify.info(output, { timeout = 1000 * 10, title = title .. cmd })
+          local msg = (obj.stdout ~= '' and obj.stdout) or 'nothing to update...'
+          Snacks.notify.info(msg, { timeout = 1000 * 10, title = title .. cmd })
         else
           Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = title .. cmd })
         end
@@ -76,8 +85,8 @@ vim.keymap.set('n', '<leader>r', function()
       .system({ 'go', 'run', '.' }, { cwd = current_pad_workspace }, function(obj)
         local cmd = ' - run'
         if obj.code == 0 then
-          local output = (obj.stdout ~= "" and obj.stdout) or 'nothing to do'
-          Snacks.notify.info(output, { timeout = 1000 * 10, title = title .. cmd })
+          local msg = (obj.stdout ~= '' and obj.stdout) or 'nothing to do'
+          Snacks.notify.info(msg, { timeout = 1000 * 10, title = title .. cmd })
         else
           Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = title .. cmd })
         end
