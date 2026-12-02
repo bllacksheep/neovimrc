@@ -4,7 +4,7 @@
 
 // --- CRT CONFIG ---
 #define CRT_CURVATURE 0.00       // Subtly bends the screen edges (Set to 0.0 for flat)
-#define SCANLINE_INTENSITY 0.10 // Dark horizontal gap lines (0.0 to 1.0)
+#define SCANLINE_INTENSITY 0.15 // Dark horizontal gap lines (0.0 to 1.0)
 #define CHROMATIC_OFFSET 0.0001   // Retro Red/Blue color fringe width on text edges
 
 // --- BLOOM SAMPLING DATA ---
@@ -73,7 +73,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   }
 
   // adjust glow
-  vec4 blendedGlow = glow * 0.60;
+  vec4 blendedGlow = glow * 0.30;
 
   // Soft-cap the accumulated glow so solid highlight blocks can't stack to infinity,
   // while leaving normal text bloom untouched.
