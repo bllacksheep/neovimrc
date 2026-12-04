@@ -73,7 +73,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   }
 
   // adjust glow
-  vec4 blendedGlow = glow * 0.25;
+  vec4 blendedGlow = glow * 0.20;
 
   // Soft-cap the accumulated glow so solid highlight blocks can't stack to infinity,
   // while leaving normal text bloom untouched.

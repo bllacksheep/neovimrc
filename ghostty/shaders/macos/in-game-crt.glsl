@@ -37,7 +37,7 @@
 #define VIGNETTE_SPREAD 0.30
 // How bright the vignette is
 // x \in R : x >= 0
-#define VIGNETTE_BRIGHTNESS 20.0
+#define VIGNETTE_BRIGHTNESS 19.0
 
 // Tint all colors
 // [0, 1]^3
