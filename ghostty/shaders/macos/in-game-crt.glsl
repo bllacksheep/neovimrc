@@ -13,86 +13,79 @@
 
 
 // Settings:
-// // How straight the terminal is in each axis
-// // (x, y) \in R^2 : x, y > 0
+// How straight the terminal is in each axis
+// (x, y) \in R^2 : x, y > 0
 #define CURVE 13.0, 11.0
-//
-// // How far apart the different colors are from each other
-// // x \in R
+
+// How far apart the different colors are from each other
+// x \in R
 #define COLOR_FRINGING_SPREAD 0.1
-//
-// // How much the ghost images are spread out
-// // x \in R : x >= 0
+
+// How much the ghost images are spread out
+// x \in R : x >= 0
 #define GHOSTING_SPREAD 0.75
-// // How visible ghost images are
-// // x \in R : x >= 0
+// How visible ghost images are
+// x \in R : x >= 0
 #define GHOSTING_STRENGTH 0.1
-//
 
-// EDIT dont darken, dark enough with dark theme
-// // How much of the non-linearly darkened colors are mixed in
-// // [0, 1]
-#define DARKEN_MIX 0.0
-//
+// How much of the non-linearly darkened colors are mixed in
+// [0, 1]
+#define DARKEN_MIX 0.7
 
-// EDIT 0.01 to reduce dim edges - pushes brightness to the edges
-// // How far in the vignette spreads
-// // x \in R : x >= 0
-#define VIGNETTE_SPREAD 0.01
-
-// EDIT blown out intensity and colour washout
-// 1.0 means highlighted text not crushed and color mostly preserved
+// How far in the vignette spreads
+// x \in R : x >= 0
+#define VIGNETTE_SPREAD 0.30
 // How bright the vignette is
-// // x \in R : x >= 0
-#define VIGNETTE_BRIGHTNESS 2.0
-//
-// // Tint all colors
-// // [0, 1]^3
+// x \in R : x >= 0
+#define VIGNETTE_BRIGHTNESS 20.0
+
+// Tint all colors
+// [0, 1]^3
 #define TINT 0.93, 1.00, 0.96
-//
-// // How visible the scan line effect is
-// // NOTE: Technically these are not scan lines, but rather the lack of them
-// // [0, 1]
+
+// How visible the scan line effect is
+// NOTE: Technically these are not scan lines, but rather the lack of them
+// [0, 1]
 #define SCAN_LINES_STRENGTH 0.20
-// // How bright the spaces between the lines are
-// // [0, 1]
+// How bright the spaces between the lines are
+// [0, 1]
 #define SCAN_LINES_VARIANCE 0.35
-// // Pixels per scan line effect
-// // x \in R : x > 0
-// #define SCAN_LINES_PERIOD 4.0
-//
-// // How visible the aperture grille is
-// // x \in R : x >= 0
+// Pixels per scan line effect
+// x \in R : x > 0
+#define SCAN_LINES_PERIOD 4.0
+
+// How visible the aperture grille is
+// x \in R : x >= 0
 #define APERTURE_GRILLE_STRENGTH 0.3
-// // Pixels per aperture grille
-// // x \in R : x > 0
-// #define APERTURE_GRILLE_PERIOD 2.0
-//
-// // How much the screen flickers
-// // x \in R : x >= 0
-#define FLICKER_STRENGTH 0.03
-// // How fast the screen flickers
-// // x \in R : x > 0
-#define FLICKER_FREQUENCY 20.0
-//
-// // How much noise is added to filled areas
-// // [0, 1]
+// Pixels per aperture grille
+// x \in R : x > 0
+#define APERTURE_GRILLE_PERIOD 2.0
+
+// How much the screen flickers
+// x \in R : x >= 0
+#define FLICKER_STRENGTH 0.04
+// How fast the screen flickers
+// x \in R : x > 0
+#define FLICKER_FREQUENCY 15.0
+
+// How much noise is added to filled areas
+// [0, 1]
 #define NOISE_CONTENT_STRENGTH 0.25
-// // How much noise is added everywhere
-// // [0, 1]
+// How much noise is added everywhere
+// [0, 1]
 #define NOISE_UNIFORM_STRENGTH 0.25
-//
-// // How big the bloom is
-// // x \in R : x >= 0
-#define BLOOM_SPREAD 8.0
-// // How visible the bloom is
-// // [0, 1]
-#define BLOOM_STRENGTH 0.004
-//
-// // Backgrond opacity
-// // [0, 1]
+
+// How big the bloom is
+// x \in R : x >= 0
+#define BLOOM_SPREAD 0.0
+// How visible the bloom is
+// [0, 1]
+#define BLOOM_STRENGTH 0.0
+
+// Backgrond opacity
+// [0, 1]
 #define BACKGROUND_OPACITY 0.8
-//
+
 
 // Disabled values for when the settings are not defined
 #ifndef COLOR_FRINGING_SPREAD
