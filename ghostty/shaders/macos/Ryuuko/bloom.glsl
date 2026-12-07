@@ -73,11 +73,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   }
 
   // adjust glow
-  vec4 blendedGlow = glow * 0.20;
+  vec4 blendedGlow = glow * 0.09;
 
   // Soft-cap the accumulated glow so solid highlight blocks can't stack to infinity,
   // while leaving normal text bloom untouched.
-  float maxGlow = 0.65;
+  float maxGlow = 0.70;
   blendedGlow.rgb = blendedGlow.rgb / (1.0 + blendedGlow.rgb / maxGlow);
 
   // 4. Inject Retro Scanline Raster Grid INTENSITY here

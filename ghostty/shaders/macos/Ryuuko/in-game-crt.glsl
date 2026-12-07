@@ -10,8 +10,6 @@
 //   3. https://gist.github.com/seanwcom/0fbe6b270aaa5f28823e053d3dbb14ca
 //   4. https://www.shadertoy.com/view/ltB3zD
 
-
-
 // Settings:
 // How straight the terminal is in each axis
 // (x, y) \in R^2 : x, y > 0
@@ -30,7 +28,7 @@
 
 // How much of the non-linearly darkened colors are mixed in
 // [0, 1]
-#define DARKEN_MIX 0.6
+#define DARKEN_MIX 0.8
 
 // How far in the vignette spreads
 // x \in R : x >= 0
@@ -46,10 +44,10 @@
 // How visible the scan line effect is
 // NOTE: Technically these are not scan lines, but rather the lack of them
 // [0, 1]
-#define SCAN_LINES_STRENGTH 0.5
+#define SCAN_LINES_STRENGTH 0.6
 // How bright the spaces between the lines are
 // [0, 1]
-#define SCAN_LINES_VARIANCE 0.3
+#define SCAN_LINES_VARIANCE 0.2
 // Pixels per scan line effect
 // x \in R : x > 0#define SCAN_LINES_PERIOD 0.7
 #define SCAN_LINES_PERIOD 1.5
@@ -77,10 +75,10 @@
 
 // How big the bloom is
 // x \in R : x >= 0
-#define BLOOM_SPREAD 1.0
+#define BLOOM_SPREAD 0.7
 // How visible the bloom is
 // [0, 1]
-#define BLOOM_STRENGTH 0.0004
+#define BLOOM_STRENGTH 0.0800
 
 // Backgrond opacity
 // [0, 1]
