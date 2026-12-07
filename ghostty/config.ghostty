@@ -29,13 +29,12 @@
 # # The config file consists of simple key-value pairs,
 # # separated by equals signs.
 custom-shader = ~/.config/ghostty/shaders/in-game-crt.glsl
-custom-shader = ~/.config/ghostty/shaders/in-game-crt-cursor.glsl
 custom-shader = ~/.config/ghostty/shaders/bloom.glsl
+custom-shader = ~/.config/ghostty/shaders/in-game-crt-cursor.glsl
 window-colorspace = display-p3
-background-opacity = 0.85
-background-blur = true
 
-theme = Sequoia Retro Dark
+# macos theme = Ryuuko
+# linux theme = Sequoia Retro Dark
 cursor-style = block
 cursor-style-blink = true
 shell-integration-features = no-cursor,ssh-env,ssh-terminfo
