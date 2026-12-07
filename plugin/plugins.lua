@@ -4,6 +4,7 @@ vim.pack.add {
   'https://github.com/folke/snacks.nvim',
   'https://github.com/folke/noice.nvim',
   'https://github.com/MunifTanjim/nui.nvim',
+  'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 }
 
 require('flash').setup {
@@ -48,7 +49,7 @@ require('snacks').setup {
     styles = {
       notification = {
         zindex = 1000,
-        wo = { wrap = false },
+        wo = { wrap = false, conceallevel = 0 },
       },
     },
   },
@@ -216,3 +217,12 @@ vim.keymap.set('x', '*', function()
     vim.opt.hlsearch = true
   end
 end, { desc = 'Highlight' })
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'oil',
+  once = true,
+  callback = function()
+    local dir = require('oil').get_current_dir()
+    if dir then vim.cmd.cd(dir) end
+  end,
+})
